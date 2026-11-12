@@ -4,10 +4,10 @@ type Mutation {
     createNote(note: CreateNoteInput!): Note!
 
     "Update a note"
-    updatedNote(id: ID!, note: UpdateNoteInput!): Note!
+    updateNote(id: ID!, note: UpdateNoteInput!): Note!
 
     "Delete a note"
-    deletedNote(id: ID!): Note!
+    deleteNote(id: ID!): Note!
 }
 
 "Queries return all requested data, without any side effects"
@@ -16,10 +16,13 @@ type Query {
     note(
         "The ID of the note you want data for"
         id: ID!
-    ): Note!
+    ): Note
 
     "Get all notes"
-    notes: [Note]
+    notes(
+        "Whether to include archived notes"
+        includeArchived: Boolean
+    ): [Note]
 }
 
 "A note"
