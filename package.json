@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "apollo-server": "^3.13.0",
+    "cuid": "^3.0.0",
+    "graphql": "^16.15.0",
+    "import-as-string": "^1.0.0"
+  }
+}

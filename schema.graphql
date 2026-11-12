@@ -1,0 +1,62 @@
+"Mutations have side effects, such as mutating data or triggering a task"
+type Mutation {
+    "Create a note"
+    createNote(note: CreateNoteInput!): Note!
+
+    "Update a note"
+    updatedNote(id: ID!, note: UpdateNoteInput!): Note!
+
+    "Delete a note"
+    deletedNote(id: ID!): Note!
+}
+
+"Queries return all requested data, without any side effects"
+type Query {
+    "Get one note by ID"
+    note(
+        "The ID of the note you want data for"
+        id: ID!
+    ): Note!
+
+    "Get all notes"
+    notes: [Note]
+}
+
+"A note"
+type Note {
+    "Note ID"
+    id: ID!
+
+    "The time this note was created"
+    createdAt: String!
+
+    "Whether this note is archived"
+    archived: Boolean!
+
+    "The notetext, which may contatin markdown"
+    text: String!
+}
+
+"Input for creating a new note"
+input CreateNoteInput {
+    "Note ID"
+    id: ID
+
+    "The time this note was created"
+    createdAt: String
+
+    "Whether this note is archived"
+    archived: Boolean
+
+    "The note text, which may contain markdown"
+    text: String
+}
+
+"Input for updating a note"
+input UpdateNoteInput {
+    "Whether this note is archived"
+    archived: Boolean
+
+    "The note text, which may contain markdown"
+    text: String
+}
