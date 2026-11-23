@@ -36,6 +36,8 @@ export default {
                 newNote.createdAt = now.toISOString();
             }
 
+            newNote.updatedAt = newNote.createdAt;
+
             if(typeof newNote.archived !== "boolean") {
                 newNote.archived = false;
             }
@@ -63,6 +65,8 @@ export default {
             if(typeof note.text === "string"){
                 existingNote.text = note.text;
             }
+
+            existingNote.updatedAt = new Date().toISOString();
 
             await writeNotes(notes);
 
