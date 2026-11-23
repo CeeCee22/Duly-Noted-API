@@ -33,6 +33,9 @@ type Note {
     "The time this note was created"
     createdAt: String!
 
+    "The time this note was last updated"
+    updatedAt: String
+
     "Whether this note is archived"
     archived: Boolean!
 
@@ -47,6 +50,7 @@ input CreateNoteInput {
 
     "The time this note was created"
     createdAt: String
+
 
     "Whether this note is archived"
     archived: Boolean
